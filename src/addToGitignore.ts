@@ -12,6 +12,13 @@ export function formatEntry(fileUri: vscode.Uri, gitignoreUri: vscode.Uri): stri
   return `/${posixPath}`
 }
 
+export function formatFolderEntry(folderUri: vscode.Uri, gitignoreUri: vscode.Uri): string {
+  const gitignoreDir = path.dirname(gitignoreUri.fsPath)
+  const relativePath = path.relative(gitignoreDir, folderUri.fsPath)
+  const posixPath = relativePath.split(path.sep).join('/')
+  return `/${posixPath}/`
+}
+
 export async function appendEntry(
   gitignoreUri: vscode.Uri,
   entry: string

@@ -2,13 +2,14 @@
   "name": "rcgig",
   "displayName": "rcgig",
   "description": "Right-click a file in the Explorer to add it to .gitignore",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "ObtuseAglet",
   "engines": {
     "vscode": "^1.110.0"
   },
   "activationEvents": [
-    "onCommand:rcgig.addToGitignore"
+    "onCommand:rcgig.addToGitignore",
+    "onCommand:rcgig.addFolderToGitignore"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -16,6 +17,10 @@
       {
         "command": "rcgig.addToGitignore",
         "title": "Add to .gitignore"
+      },
+      {
+        "command": "rcgig.addFolderToGitignore",
+        "title": "Add Folder to .gitignore"
       }
     ],
     "menus": {
@@ -23,6 +28,11 @@
         {
           "command": "rcgig.addToGitignore",
           "when": "!explorerResourceIsFolder",
+          "group": "navigation"
+        },
+        {
+          "command": "rcgig.addFolderToGitignore",
+          "when": "explorerResourceIsFolder",
           "group": "navigation"
         }
       ]
